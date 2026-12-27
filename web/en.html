@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="day" data-view="login">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Operations</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Fleet map"></div>
+<p id="loading">Loading the city map…</p>
+
+<header id="top">
+  <h1></h1>
+  <nav aria-label="Main navigation">
+    <button type="button" data-go="monitor">Live map</button>
+    <button type="button" data-go="events">Alerts</button>
+    <button type="button" data-go="trips">Trips</button>
+    <button type="button" data-go="zones">Geofences</button>
+    <button type="button" data-go="fleet">Fleet</button>
+    <button type="button" data-go="safety">Safety</button>
+    <button type="button" data-go="settings" data-need="admin">Settings</button>
+  </nav>
+  <div id="tools">
+    <button type="button" id="tour" aria-pressed="false">Auto tour</button>
+    <span id="demo-label" hidden>Simulated data</span>
+    <div class="menu"><button type="button" id="demo" aria-expanded="false" aria-controls="scenes" hidden>Simulated data</button>
+      <div id="scenes" class="drop" hidden>
+        <p>Scenarios apply to the selected vehicle. If none is selected, a moving vehicle is chosen at random.</p>
+        <button type="button" data-scene="fatigue">Driver fatigue</button>
+        <button type="button" data-scene="phone">Phone use while driving</button>
+        <button type="button" data-scene="collision">Forward collision warning</button>
+        <button type="button" data-scene="tunnel">Go offline for 45 seconds, then sync</button>
+        <p class="error" role="alert"></p>
+      </div></div>
+    <div class="menu"><button type="button" id="me" aria-expanded="false" aria-controls="mine"></button>
+      <div id="mine" class="drop" hidden>
+        <p></p>
+        <button type="button" id="theme">Dark mode</button>
+        <button type="button" id="full">Full screen</button>
+        <button type="button" id="password">Change password</button>
+        <button type="button" id="logout">Sign out</button>
+      </div></div>
+    <time id="clock"></time>
+  </div>
+</header>
+
+<aside id="left" class="sheet" aria-label="Fleet">
+  <div class="hero"><b id="moving">0</b><span>on the move</span></div>
+  <p id="summary"></p>
+  <dl id="facts"></dl>
+  <div class="find"><input id="find" type="search" placeholder="Plate, driver or road" aria-label="Search vehicles"><button type="button" id="broadcast" data-need="dispatcher">Broadcast</button></div>
+  <div id="cars"></div>
+</aside>
+
+<aside id="right" class="sheet" aria-label="Alerts and vehicle details"></aside>
+<aside id="zonelist" class="sheet" aria-label="Geofences"></aside>
+<aside id="zoneside" class="sheet" aria-label="Geofence details" hidden></aside>
+<section id="routecard" class="sheet" aria-label="Trip route"></section>
+
+<section id="ribbon" class="sheet" aria-label="Today’s timeline">
+  <div class="ribbon-head"><h2></h2><p></p><div class="play"></div></div>
+  <div class="plot"></div>
+</section>
+
+<div id="toast" role="status"></div>
+<div id="broken" role="alert" hidden>Connection lost. Reconnecting… Displayed data may be out of date.</div>
+
+<main id="page" tabindex="-1" hidden></main>
+<div id="tip" hidden></div>
+
+<section id="login" hidden></section>
+<dialog id="dialog"></dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

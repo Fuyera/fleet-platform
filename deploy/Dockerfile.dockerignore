@@ -1,0 +1,12 @@
+*
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!deploy/requirements.txt
+!demo/
+!viot/
+!web/
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
+demo/graph.json
+web/city/

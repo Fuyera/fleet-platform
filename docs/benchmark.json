@@ -1,0 +1,81 @@
+{
+  "measured_at_utc": "2026-12-27T06:31:21.183230+00:00",
+  "environment": {
+    "os": "Darwin",
+    "os_release": "27.3.0",
+    "architecture": "arm64",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "sqlite_pragmas": {
+      "journal_mode": "wal",
+      "synchronous": 1,
+      "page_size": 4096
+    }
+  },
+  "workload": {
+    "vehicles": 36,
+    "points_per_vehicle": 500,
+    "reports_per_run": 18000,
+    "geofences": 7,
+    "repetitions": 3,
+    "track_queries_per_run": 100,
+    "track_points_per_query": 500,
+    "ingest_path": "JT/T 808 frame decode -> Hub.ingest -> SQLite commit per report",
+    "included": [
+      "location parsing",
+      "position deduplication",
+      "current location update",
+      "default alarm rules",
+      "seven geofences with entry/exit events"
+    ],
+    "excluded": [
+      "frame generation",
+      "TCP stream framing and sockets",
+      "terminal authentication",
+      "Hub.seen per report",
+      "SSE delivery",
+      "HTTP/JSON serialization",
+      "map API/network",
+      "browser rendering",
+      "scheduled background jobs"
+    ],
+    "storage": "fresh temporary on-disk SQLite database per run; WAL, synchronous=NORMAL",
+    "execution": "sequential, single process, no clients or listeners",
+    "track_cache": "warm database/OS cache; one vehicle, full track; dict conversion included"
+  },
+  "results": {
+    "median_ingest_reports_per_second": 21509.89,
+    "track_median_ms": 0.3434,
+    "track_p95_ms": 0.3733,
+    "runs": [
+      {
+        "run": 1,
+        "ingest_seconds": 0.849789,
+        "ingest_reports_per_second": 21181.72,
+        "persisted_positions": 18000,
+        "generated_alarms": 525,
+        "track_median_ms": 0.3428,
+        "track_p95_ms": 0.3761
+      },
+      {
+        "run": 2,
+        "ingest_seconds": 0.836824,
+        "ingest_reports_per_second": 21509.89,
+        "persisted_positions": 18000,
+        "generated_alarms": 525,
+        "track_median_ms": 0.3435,
+        "track_p95_ms": 0.3749
+      },
+      {
+        "run": 3,
+        "ingest_seconds": 0.834543,
+        "ingest_reports_per_second": 21568.69,
+        "persisted_positions": 18000,
+        "generated_alarms": 525,
+        "track_median_ms": 0.3439,
+        "track_p95_ms": 0.3689
+      }
+    ]
+  },
+  "limitations": "Local offline measurement only. It is not server capacity, concurrent-device capacity, TCP/HTTP throughput, browser FPS, or a durability benchmark. Filesystem/OS caching, hardware, Python/SQLite versions, dataset size and background load affect results. The synthetic loop is a benchmark input and is not evidence of real-road routing."
+}

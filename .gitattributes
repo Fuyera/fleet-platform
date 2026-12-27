@@ -1,0 +1,5 @@
+web/vendor/* linguist-vendored
+web/city/*.json linguist-generated
+demo/graph*.json linguist-generated
+*.png binary
+*.woff2 binary

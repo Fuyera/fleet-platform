@@ -1,0 +1,11 @@
+language=zh
+domain=fleet.dexuai.com
+directory=/srv/fleet-zh
+network=fleet-zh-internal
+subnet=172.28.10
+address=172.28.10.2
+http=8608
+tcp=7608
+cpu=1
+memory=896m
+log_size=10m
