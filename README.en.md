@@ -2,9 +2,11 @@
 
 **English** · [简体中文 — 杭州](README.md)　|　[Open the Singapore demo](https://fleet.fuyera.com/) · [Quick start](#quick-start) · [Architecture](#architecture) · [Performance](#performance) · [Contact](#contact)
 
-![Animated tour of Fleet Operations: a vehicle is selected on the live map, the timeline is dragged to replay its trip, then a terminal goes offline and its buffered track is recovered as an orange dashed line](docs/en/demo.gif)
+![Animated tour of Fleet Operations: a cargo temperature alert is opened, the timeline is dragged to replay the truck's trip, then a terminal goes offline and its buffered track is recovered as an orange dashed line](docs/en/fleet-tour.gif)
 
-*A 16-second tour with simulated data: select a vehicle, drag the timeline to replay its trip, then watch a terminal go offline and recover its track.*
+**19-second tour** (simulated data) · [Full-size GIF](docs/en/demo.gif)
+
+*Open a cargo temperature alert, drag the timeline to replay the truck's trip, then watch a terminal go offline and recover its track.*
 
 A refrigerated truck reports a temperature excursion. Was it moving, waiting at a depot or recovering from a lost connection? Fleet Operations lets a dispatcher open the alert, inspect the vehicle’s speed and location, check a geofence visit and replay the trip.
 
